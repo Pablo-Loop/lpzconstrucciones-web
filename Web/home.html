@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPZ Construcciones | Construimos con Criterio</title>
+  <link rel="stylesheet" href="Styles/style.css">
+  <!-- Font Awesome para iconos de redes y navegación -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <img src="Resources/Logo/LogoWhite.png" alt="LPZ Construcciones">
+      </a>
+      <nav class="navbar" id="navbar">
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="Docs/proyectos.html">Proyectos</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="header-socials">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="Email"><i class="far fa-envelope"></i></a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menú">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1>CONSTRUIMOS CON CRITERIO</h1>
+        <a href="#contacto" class="btn btn-outline">Contáctenos</a>
+      </div>
+    </section>
+
+    <!-- METRICS SECTION -->
+    <section class="metrics">
+    <div class="container metrics-grid">
+        <!-- Card 1 -->
+        <div class="metric-card">
+        <div class="metric-arc-wrapper">
+            <svg class="arc-svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+            <path d="M 10 95 A 90 90 0 0 1 190 95" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+            <div class="metric-text-inside">
+            <span class="metric-number">+10</span>
+            <span class="metric-mid">años</span>
+            </div>
+        </div>
+        <span class="metric-outside">experiencia</span>
+        <p>Representamos una fusión única de <span class="highlight">innovación y profesionalismo</span> en el competitivo sector de la construcción</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="metric-card">
+        <div class="metric-arc-wrapper">
+            <svg class="arc-svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+            <path d="M 10 95 A 90 90 0 0 1 190 95" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+            <div class="metric-text-inside">
+            <span class="metric-number">100%</span>
+            <span class="metric-mid">energía</span>
+            </div>
+        </div>
+        <span class="metric-outside">renovadora</span>
+        <p>Combinamos una energía renovadora con un <span class="highlight">alto nivel de profesionalismo</span> como una de nuestras principales fortalezas.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="metric-card">
+        <div class="metric-arc-wrapper">
+            <svg class="arc-svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+            <path d="M 10 95 A 90 90 0 0 1 190 95" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+            <div class="metric-text-inside">
+            <span class="metric-number">100%</span>
+            <span class="metric-mid">calidad</span>
+            </div>
+        </div>
+        <span class="metric-outside">profesional</span>
+        <p>En LPZ, la calidad se expresa a través del respeto por el diseño y la correcta ejecución de la <span class="highlight">materialidad</span>.</p>
+        </div>
+    </div>
+    </section>
+
+   <!-- SERVICIOS SECTION -->
+    <section class="services" id="servicios">
+      <div class="services-overlay"></div>
+
+      <div class="container">
+        <h2 class="section-title">SERVICIOS</h2>
+        <div class="services-grid">
+          <a href="Docs/fachadas.html" class="service-card bg-construction">
+            <div class="service-overlay"></div>
+            <h3>FACHADAS</h3>
+          </a>
+          <a href="Docs/construccion.html" class="service-card bg-facades">
+            <div class="service-overlay"></div>
+            <h3>CONSTRUCCIÓN</h3>
+          </a>
+          <a href="Docs/revestimientos.html" class="service-card bg-coatings">
+            <div class="service-overlay"></div>
+            <h3>REVESTIMIENTOS</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS DESTACADOS SECTION -->
+    <section class="projects" id="proyectos">
+      <div class="container">
+        <h2 class="section-title">PROYECTOS DESTACADOS</h2>
+        
+        <div class="projects-slider">
+          <div class="projects-track" id="projects-track">
+            <!-- Project 1 -->
+            <article class="project-card">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Casa Jairo">
+            </div>
+            <div class="project-info">
+                <div class="project-header">
+                <h3>Casa Jairo</h3>
+                <span class="badge">• Construcción</span>
+                </div>
+                <span class="location">Llano Grande, Antioquia</span>
+                <p>El diseño y construcción de una vivienda unifamiliar con acabados de alta calidad, funcionalidad espacial y atención al detalle. Un proyecto concebido para integrar arquitectura contemporánea, confort y durabilidad.</p>
+            </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Edificio JJI">
+            </div>
+            <div class="project-info">
+                <div class="project-header">
+                <h3>Edificio JJI</h3>
+                <span class="badge">• Fachadas</span>
+                </div>
+                <span class="location">Medellín, Antioquia</span>
+                <p>Intervención especializada en fachada arquitectónica, desarrollada bajo altos estándares técnicos y estéticos. El proyecto destaca por su precisión constructiva, calidad de ejecución y aporte a la imagen urbana del edificio.</p>
+            </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <div class="slider-top-row">
+            <a href="#" class="view-all">VER TODOS</a>
+            <div class="slider-arrows">
+              <button class="nav-btn" id="prev-btn" aria-label="Anterior">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="nav-btn" id="next-btn" aria-label="Siguiente">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="slider-progress-wrapper">
+            <span class="slider-counter" id="slider-counter">1/5</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO SECTION -->
+    <section class="contact-section" id="contacto">
+      <div class="contact-overlay"></div>
+      <div class="contact-overlay2"></div>
+
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>HACEMOS TUS <span class="highlightContact">PROYECTOS</span><br>UNA <span class="highlightContact">REALIDAD</span></h2>
+          
+          <div class="contact-div">
+            <div class="contact-details">
+              <h3>Contacto</h3>
+              <p>cotizaciones@lpzconstrucciones.com</p>
+              <p>Cr. 83 E # 17 B Medellín, Antioquia</p>
+              <p>Oficinas LPZ Construcciones</p>
+              <p>+57 304 4337040</p>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+              <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Gmail"><i class="far fa-envelope"></i></a>
+            </div>
+          </div>
+
+        <div class="contact-form-container">
+          <p class="form-intro">Nuestros asesores estarán en contacto contigo lo más pronto posible para cambiar tu proyecto de ensueño.</p>
+          <form class="contact-form" id="contact-form">
+            <input type="text" placeholder="Nombre" required>
+            <input type="email" placeholder="Correo" required>
+            <input type="tel" placeholder="Teléfono" required>
+            <textarea placeholder="Escribe tu mensaje" rows="4" required></textarea>
+            <button type="submit" class="btn btn-submit">ENVIAR</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WIDGET FLOTANTE WHATSAPP LPZ -->
+  <div class="wa-widget" id="wa-widget">
+    
+    <!-- Ventana Informativa con CTA Directo -->
+    <div class="wa-chat-box" id="wa-chat-box" aria-hidden="true">
+      <div class="wa-chat-header">
+        <div class="wa-agent-info">
+          <div class="wa-avatar">
+            <span>LPZ</span>
+            <span class="wa-online-dot"></span>
+          </div>
+          <div>
+            <h4>LPZ Construcciones</h4>
+            <p>En línea • Medellín, Antioquia</p>
+          </div>
+        </div>
+        <button class="wa-close-btn" id="wa-close-btn" aria-label="Cerrar ventana">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="wa-chat-body">
+        <div class="wa-msg wa-msg-bot">
+          <p>¡Hola! 👋 Qué gusto saludarte.</p>
+          <span class="wa-time">Ahora</span>
+        </div>
+        <div class="wa-msg wa-msg-bot">
+          <p>En <strong>LPZ Construcciones</strong> hacemos tus proyectos una realidad con criterio técnico, diseño y precisión.</p>
+        </div>
+        <div class="wa-msg wa-msg-bot">
+          <p>Nuestro equipo de ingenieros está listo para asesorarte y cotizar tu obra, fachada o revestimiento sin compromiso. 👇</p>
+        </div>
+      </div>
+
+      <!-- Pie con único CTA directo a WhatsApp -->
+      <div class="wa-chat-footer">
+        <a href="https://wa.me/573044337040?text=Hola%20LPZ%20Construcciones,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20y%20cotizar%20un%20proyecto." 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="wa-direct-btn">
+          <i class="fab fa-whatsapp"></i> Continuar a WhatsApp ahora mismo
+        </a>
+      </div>
+    </div>
+
+    <!-- Botón Flotante Principal -->
+    <button class="wa-float-btn" id="wa-float-btn" aria-label="Contactar por WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+      <span class="wa-badge-notif">1</span>
+    </button>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <a href="#" class="logoFotter">
+            <img src="Resources/Logo/LogoWhite.png" alt="LPZ Construcciones">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>CONTACTO</h4>
+        <p><strong>Correo empresarial:</strong><br>cotizaciones@lpzconstrucciones.com</p>
+        <p><strong>Oficina:</strong><br>Cr. 83 E # 17 B Medellín, Antioquia<br>Oficinas LPZ Construcciones</p>
+        <p><strong>Horarios de atención:</strong><br>Lunes a Viernes<br>8:00 am - 5:00 pm</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="Scripts/script.js"></script>
+</body>
+</html>

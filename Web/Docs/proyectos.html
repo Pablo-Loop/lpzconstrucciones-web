@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPZ Construcciones | Nuestros Proyectos</title>
+  <link rel="stylesheet" href="../Styles/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="../home.html" class="logo">
+        <img src="../Resources/Logo/LogoWhite.png" alt="LPZ Construcciones">
+      </a>
+      <nav class="navbar" id="navbar">
+        <ul>
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="../home.html#servicios">Servicios</a></li>
+          <li><a href="proyectos.html" class="active">Proyectos</a></li>
+          <li><a href="../home.html#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="header-socials">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="Email"><i class="far fa-envelope"></i></a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menú">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO INTERNO -->
+    <section class="service-hero" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1>NUESTROS PROYECTOS</h1>
+      </div>
+    </section>
+
+    <!-- PORTAFOLIO CON FILTRO LATERAL -->
+    <section class="portfolio-section">
+      <div class="container portfolio-layout">
+        
+        <!-- Barra Lateral de Filtros -->
+        <aside class="portfolio-sidebar">
+          <ul class="filter-list" id="filter-list">
+            <li>
+              <button class="filter-btn active" data-filter="construccion">CONSTRUCCIÓN</button>
+            </li>
+            <li>
+              <button class="filter-btn" data-filter="fachadas">FACHADAS</button>
+            </li>
+            <li>
+              <button class="filter-btn" data-filter="revestimientos">REVESTIMIENTOS</button>
+            </li>
+            <li>
+              <button class="filter-btn filter-all" data-filter="all">VER TODOS</button>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Cuadrícula de Proyectos -->
+        <div class="portfolio-grid" id="portfolio-grid">
+          
+          <!-- Proyecto 1 (Construcción) -->
+          <article class="portfolio-card" 
+            data-category="construccion"
+            data-title="Casa Contemporánea"
+            data-location="Llano Grande, Antioquia"
+            data-badge="Construcción"
+            data-description="Diseño y construcción de una residencia contemporánea enfocada en amplitud, iluminación natural y conexión con el entorno. Un proyecto donde la funcionalidad y la elegancia conviven en perfecta armonía."
+            data-images="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Casa Contemporánea">
+              <div class="portfolio-hover-hint"><span>Ver galería <i class="fas fa-expand-alt"></i></span></div>
+            </div>
+            <div class="portfolio-card-body">
+              <div class="project-header">
+                <h3>Casa Contemporánea</h3>
+                <span class="badge">• Construcción</span>
+              </div>
+              <span class="location">Llano Grande, Antioquia</span>
+              <p>Diseño y construcción de una residencia contemporánea enfocada en amplitud, iluminación natural y conexión con el entorno. Un proyecto donde la funcionalidad y la elegancia conviven en perfecta armonía.</p>
+            </div>
+          </article>
+
+          <!-- Proyecto 2 (Construcción) -->
+          <article class="portfolio-card" 
+            data-category="construccion"
+            data-title="Centro Empresarial Novva"
+            data-location="Medellín, Antioquia"
+            data-badge="Construcción"
+            data-description="Desarrollo de espacios corporativos concebidos para impulsar la productividad y el bienestar. La propuesta combina arquitectura moderna, eficiencia constructiva y acabados de alto desempeño."
+            data-images="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Centro Empresarial Novva">
+              <div class="portfolio-hover-hint"><span>Ver galería <i class="fas fa-expand-alt"></i></span></div>
+            </div>
+            <div class="portfolio-card-body">
+              <div class="project-header">
+                <h3>Centro Empresarial Novva</h3>
+                <span class="badge">• Construcción</span>
+              </div>
+              <span class="location">Medellín, Antioquia</span>
+              <p>Desarrollo de espacios corporativos concebidos para impulsar la productividad y el bienestar. La propuesta combina arquitectura moderna, eficiencia constructiva y acabados de alto desempeño.</p>
+            </div>
+          </article>
+
+          <!-- Proyecto 3 (Construcción) -->
+          <article class="portfolio-card" 
+            data-category="construccion"
+            data-title="Casa Horizonte"
+            data-location="Rionegro, Antioquia"
+            data-badge="Construcción"
+            data-description="Vivienda de diseño vanguardista caracterizada por sus líneas arquitectónicas audaces y materiales de alta calidad. Cada detalle fue ejecutado para ofrecer una experiencia residencial única."
+            data-images="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Casa Horizonte">
+              <div class="portfolio-hover-hint"><span>Ver galería <i class="fas fa-expand-alt"></i></span></div>
+            </div>
+            <div class="portfolio-card-body">
+              <div class="project-header">
+                <h3>Casa Horizonte</h3>
+                <span class="badge">• Construcción</span>
+              </div>
+              <span class="location">Rionegro, Antioquia</span>
+              <p>Vivienda de diseño vanguardista caracterizada por sus líneas arquitectónicas audaces y materiales de alta calidad. Cada detalle fue ejecutado para ofrecer una experiencia residencial única.</p>
+            </div>
+          </article>
+
+          <!-- Proyecto 4 (Construcción) -->
+          <article class="portfolio-card" 
+            data-category="construccion"
+            data-title="Casa Bosque Alto"
+            data-location="El Retiro, Antioquia"
+            data-badge="Construcción"
+            data-description="Proyecto residencial integrado al paisaje natural, diseñado para brindar confort, privacidad y durabilidad. Una construcción que refleja equilibrio entre arquitectura, entorno y calidad constructiva."
+            data-images="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Casa Bosque Alto">
+              <div class="portfolio-hover-hint"><span>Ver galería <i class="fas fa-expand-alt"></i></span></div>
+            </div>
+            <div class="portfolio-card-body">
+              <div class="project-header">
+                <h3>Casa Bosque Alto</h3>
+                <span class="badge">• Construcción</span>
+              </div>
+              <span class="location">El Retiro, Antioquia</span>
+              <p>Proyecto residencial integrado al paisaje natural, diseñado para brindar confort, privacidad y durabilidad. Una construcción que refleja equilibrio entre arquitectura, entorno y calidad constructiva.</p>
+            </div>
+          </article>
+
+          <!-- Proyecto 5 (Fachadas) -->
+          <article class="portfolio-card" 
+            data-category="fachadas"
+            data-title="Edificio JJI"
+            data-location="Medellín, Antioquia"
+            data-badge="Fachadas"
+            data-description="Intervención especializada en fachada arquitectónica, desarrollada bajo altos estándares técnicos y estéticos. El proyecto destaca por su precisión constructiva, calidad de ejecución y aporte a la imagen urbana del edificio."
+            data-images="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Edificio JJI">
+              <div class="portfolio-hover-hint"><span>Ver galería <i class="fas fa-expand-alt"></i></span></div>
+            </div>
+            <div class="portfolio-card-body">
+              <div class="project-header">
+                <h3>Edificio JJI</h3>
+                <span class="badge">• Fachadas</span>
+              </div>
+              <span class="location">Medellín, Antioquia</span>
+              <p>Intervención especializada en fachada arquitectónica, desarrollada bajo altos estándares técnicos y estéticos. El proyecto destaca por su precisión constructiva, calidad de ejecución y aporte a la imagen urbana del edificio.</p>
+            </div>
+          </article>
+
+          <!-- Proyecto 6 (Fachadas) -->
+          <article class="portfolio-card" 
+            data-category="fachadas"
+            data-title="Torre Vértice"
+            data-location="Envigado, Antioquia"
+            data-badge="Fachadas"
+            data-description="Renovación integral de envolvente exterior con perfilería de aluminio y vidrio de control solar, optimizando el confort térmico y modernizando la identidad visual de la edificación."
+            data-images="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Torre Vértice">
+              <div class="portfolio-hover-hint"><span>Ver galería <i class="fas fa-expand-alt"></i></span></div>
+            </div>
+            <div class="portfolio-card-body">
+              <div class="project-header">
+                <h3>Torre Vértice</h3>
+                <span class="badge">• Fachadas</span>
+              </div>
+              <span class="location">Envigado, Antioquia</span>
+              <p>Renovación integral de envolvente exterior con perfilería de aluminio y vidrio de control solar, optimizando el confort térmico y modernizando la identidad visual de la edificación.</p>
+            </div>
+          </article>
+
+          <!-- Proyecto 7 (Revestimientos) -->
+          <article class="portfolio-card" 
+            data-category="revestimientos"
+            data-title="Residencia Roble"
+            data-location="Medellín, Antioquia"
+            data-badge="Revestimientos"
+            data-description="Instalación de paneles arquitectónicos en madera natural y piedra texturizada para interiores de doble altura, logrando calidez acústica y un acabado contemporáneo de alta resistencia."
+            data-images="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=1200&q=80">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Residencia Roble">
+              <div class="portfolio-hover-hint"><span>Ver galería <i class="fas fa-expand-alt"></i></span></div>
+            </div>
+            <div class="portfolio-card-body">
+              <div class="project-header">
+                <h3>Residencia Roble</h3>
+                <span class="badge">• Revestimientos</span>
+              </div>
+              <span class="location">Medellín, Antioquia</span>
+              <p>Instalación de paneles arquitectónicos en madera natural y piedra texturizada para interiores de doble altura, logrando calidez acústica y un acabado contemporáneo de alta resistencia.</p>
+            </div>
+          </article>
+
+          <!-- Proyecto 8 (Revestimientos) -->
+          <article class="portfolio-card" 
+            data-category="revestimientos"
+            data-title="Loft Provenza"
+            data-location="El Poblado, Medellín"
+            data-badge="Revestimientos"
+            data-description="Revestimiento de muros principales con piezas geométricas de gran formato y acabados minerales, integrando iluminación rasante para resaltar la textura de cada superficie."
+            data-images="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Loft Provenza">
+              <div class="portfolio-hover-hint"><span>Ver galería <i class="fas fa-expand-alt"></i></span></div>
+            </div>
+            <div class="portfolio-card-body">
+              <div class="project-header">
+                <h3>Loft Provenza</h3>
+                <span class="badge">• Revestimientos</span>
+              </div>
+              <span class="location">El Poblado, Medellín</span>
+              <p>Revestimiento de muros principales con piezas geométricas de gran formato y acabados minerales, integrando iluminación rasante para resaltar la textura de cada superficie.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO SECTION -->
+    <section class="contact-section" id="contacto">
+      <div class="contact-overlay"></div>
+      <div class="contact-overlay2"></div>
+
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>HACEMOS TUS <span class="highlightContact">PROYECTOS</span><br>UNA <span class="highlightContact">REALIDAD</span></h2>
+          
+          <div class="contact-div">
+            <div class="contact-details">
+              <h3>Contacto</h3>
+              <p>cotizaciones@lpzconstrucciones.com</p>
+              <p>Cr. 83 E # 17 B Medellín, Antioquia</p>
+              <p>Oficinas LPZ Construcciones</p>
+              <p>+57 304 4337040</p>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Gmail"><i class="far fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-form-container">
+          <p class="form-intro">Nuestros asesores estarán en contacto contigo lo más pronto posible para cambiar tu proyecto de ensueño.</p>
+          <form class="contact-form" id="contact-form">
+            <input type="text" placeholder="Nombre" required>
+            <input type="email" placeholder="Correo" required>
+            <input type="tel" placeholder="Teléfono" required>
+            <textarea placeholder="Escribe tu mensaje" rows="4" required></textarea>
+            <button type="submit" class="btn btn-submit">ENVIAR</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDGET FLOTANTE WHATSAPP LPZ -->
+  <div class="wa-widget" id="wa-widget">
+    
+    <!-- Ventana Informativa con CTA Directo -->
+    <div class="wa-chat-box" id="wa-chat-box" aria-hidden="true">
+      <div class="wa-chat-header">
+        <div class="wa-agent-info">
+          <div class="wa-avatar">
+            <span>LPZ</span>
+            <span class="wa-online-dot"></span>
+          </div>
+          <div>
+            <h4>LPZ Construcciones</h4>
+            <p>En línea • Medellín, Antioquia</p>
+          </div>
+        </div>
+        <button class="wa-close-btn" id="wa-close-btn" aria-label="Cerrar ventana">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="wa-chat-body">
+        <div class="wa-msg wa-msg-bot">
+          <p>¡Hola! 👋 Qué gusto saludarte.</p>
+          <span class="wa-time">Ahora</span>
+        </div>
+        <div class="wa-msg wa-msg-bot">
+          <p>En <strong>LPZ Construcciones</strong> hacemos tus proyectos una realidad con criterio técnico, diseño y precisión.</p>
+        </div>
+        <div class="wa-msg wa-msg-bot">
+          <p>Nuestro equipo de ingenieros está listo para asesorarte y cotizar tu obra, fachada o revestimiento sin compromiso. 👇</p>
+        </div>
+      </div>
+
+      <!-- Pie con único CTA directo a WhatsApp -->
+      <div class="wa-chat-footer">
+        <a href="https://wa.me/573044337040?text=Hola%20LPZ%20Construcciones,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20y%20cotizar%20un%20proyecto." 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="wa-direct-btn">
+          <i class="fab fa-whatsapp"></i> Continuar a WhatsApp ahora mismo
+        </a>
+      </div>
+    </div>
+
+    <!-- Botón Flotante Principal -->
+    <button class="wa-float-btn" id="wa-float-btn" aria-label="Contactar por WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+      <span class="wa-badge-notif">1</span>
+    </button>
+
+  </div>
+
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <a href="index.html" class="logoFotter">
+            <img src="../Resources/Logo/LogoWhite.png" alt="LPZ Construcciones">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <ul>
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="../home.html#servicios">Servicios</a></li>
+          <li><a href="../Docs/proyectos.html">Proyectos</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>CONTACTO</h4>
+        <p><strong>Correo empresarial:</strong><br>cotizaciones@lpzconstrucciones.com</p>
+        <p><strong>Oficina:</strong><br>Cr. 83 E # 17 B Medellín, Antioquia<br>Oficinas LPZ Construcciones</p>
+        <p><strong>Horarios de atención:</strong><br>Lunes a Viernes<br>8:00 am - 5:00 pm</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VENTANA MODAL SUPERPUESTA DEL PROYECTO -->
+  <div class="project-modal" id="project-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar ventana">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal-gallery">
+        <img src="" alt="" id="modal-img">
+        <button class="modal-arrow modal-prev" id="modal-prev" aria-label="Foto anterior">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="modal-arrow modal-next" id="modal-next" aria-label="Foto siguiente">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="modal-counter" id="modal-counter">1 / 3</div>
+      </div>
+
+      <div class="modal-info">
+        <div class="project-header">
+          <h3 id="modal-title">Título del Proyecto</h3>
+          <span class="badge" id="modal-badge">• Construcción</span>
+        </div>
+        <span class="location" id="modal-location">Ubicación</span>
+        <p id="modal-description">Descripción del proyecto.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="Scripts/script.js"></script>
+</body>
+</html>

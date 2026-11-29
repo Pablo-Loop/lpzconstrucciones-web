@@ -1,0 +1,1838 @@
+/* VARIABLES & PALETA DE COLORES */
+:root {
+  --bg-black: #000000;       
+  --bg-dark-card: #111111;
+  --text-white: #FFFFFF;     
+  --accent-red: #B0182E;     
+  --text-muted: #A0A0A0;
+  --font-family: 'Chillax', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition: all 0.3s ease;
+}
+
+/* Fallback o import de tipografía limpia */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  font-family: var(--font-family), 'Montserrat', sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   HEADER / NAVBAR
+   ========================================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px 0;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  text-decoration: none;
+  color: var(--text-white);
+  display: flex;
+  flex-direction: column;
+}
+.logo img {
+  height: 40px;
+  width: 40px;
+  display: block;
+  object-fit: contain;
+}
+
+.logo-bold {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.logo-sub {
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navbar a {
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  opacity: 0.8;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  opacity: 1;
+  color: var(--accent-red);
+}
+
+.header-socials {
+  display: flex;
+  gap: 15px;
+}
+
+.header-socials a {
+  color: var(--text-white);
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.header-socials a:hover {
+  color: var(--accent-red);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-white);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  background: url('../Resources/Pics/HomeImage.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.13) 60%, rgb(0, 0, 0) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  font-weight: 600;
+  letter-spacing: 8px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 35px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+}
+
+.btn-outline {
+  border: 1px solid var(--text-white);
+  color: var(--text-white);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--text-white);
+  color: var(--bg-black);
+}
+
+/* ==========================================================================
+   METRICS SECTION (ESTRUCTURA DE ARCO + TEXTO INFERIOR EXTERNO)
+   ========================================================================== */
+.metrics {
+  padding: 80px 0;
+  background-color: var(--bg-black);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  text-align: center;
+  align-items: start;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Contenedor del arco (solo encierra número y palabra media) */
+.metric-arc-wrapper {
+  position: relative;
+  width: 200px;
+  height: 95px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.arc-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.metric-text-inside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+}
+
+/* Texto DENTRO del semicírculo */
+.metric-number {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text-white);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.metric-mid {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-white);
+  line-height: 1.1;
+}
+
+/* Texto FUERA / DEBAJO del semicírculo */
+.metric-outside {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--text-white);
+  line-height: 1;
+  margin-top: 4px;
+  margin-bottom: 25px;
+  letter-spacing: -0.3px;
+}
+
+/* Texto descriptivo */
+.metric-card p {
+  font-size: 0.88rem;
+  color: var(--text-white);
+  max-width: 320px;
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+.metric-card p .highlight {
+  color: var(--accent-red);
+  font-weight: 400;
+}
+
+
+/* ==========================================================================
+   SERVICES SECTION
+   ========================================================================== */
+.services {
+  position: relative;
+  padding: 150px 0 170px;
+  min-height: 750px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--bg-black);
+}
+
+/* Capa de la imagen en escala de grises para respetar la paleta B/N + Rojo */
+.services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../Resources/Pics/ServiciosImg.jpg') center/cover no-repeat;
+  filter: grayscale(0%);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+/* Degradado superior e inferior para fundir la sección con el fondo negro */
+.services-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,#000000 0%, rgba(0, 0, 0, 0.35) 25%, rgba(0, 0, 0, 0) 75%, #000000 100% );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Aseguramos que el contenedor ocupe todo el ancho disponible dentro del flex */
+.services .container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 200px 200px;
+  gap: 20px;
+}
+
+.service-card,
+.service-card:visited {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-white);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.service-card:nth-child(1) {
+  grid-row: span 2;
+  background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80');
+}
+
+.service-card:nth-child(2) {
+  background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80');
+}
+
+.service-card:nth-child(3) {
+  background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80');
+}
+
+.service-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  transition: var(--transition);
+}
+
+.service-card:hover .service-overlay {
+  background: rgba(211, 5, 36, 0.4);
+}
+
+.service-card h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--text-white);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   PROJECTS SECTION
+   ========================================================================== */
+.projects {
+  padding: 60px 0 100px;
+  background-color: var(--bg-black);
+}
+
+.projects-slider {
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.projects-track {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.4s ease-in-out;
+}
+
+.project-card {
+  min-width: calc(50% - 15px);
+  padding: 30px;
+  background-color: var(--text-white);
+}
+
+.project-image {
+  height: 280px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: static; /* Quita el posicionamiento absoluto sobre la foto */
+  color: var(--accent-red);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.project-info h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--bg-black);
+}
+
+.project-info .location {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 12px;
+  color: var(--bg-black);
+
+}
+
+.project-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   CONTROLES DEL SLIDER DE PROYECTOS
+   ========================================================================== */
+.slider-controls {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Fila superior: VER TODOS centrado y flechas a la derecha */
+.slider-top-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.view-all {
+  color: var(--accent-red);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.view-all:hover {
+  opacity: 0.8;
+}
+
+.slider-arrows {
+  position: absolute;
+  right: 0;
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  background-color: var(--accent-red);
+  border: none;
+  color: var(--text-white);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nav-btn:hover {
+  background-color: #8f1224;
+}
+
+.nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   CONTROLES DEL SLIDER DE PROYECTOS
+   ========================================================================== */
+
+/* Fila inferior: Contador 1/5 y barra de progreso horizontal */
+.slider-progress-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-white);
+  letter-spacing: 0.5px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background-color: #8E8E8E;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 20%; /* Se actualiza dinámicamente desde JS (1/5 = 20%) */
+  background-color: var(--accent-red);
+  transition: width 0.4s ease-in-out;
+}
+
+.view-all {
+  color: var(--accent-red);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.363);
+  color: var(--text-white);
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nav-btn.active-btn,
+.nav-btn:hover {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+}
+
+/* ==========================================================================
+   CONTACT SECTION
+   ========================================================================== */
+.contact-section {
+  position: relative;
+  padding: 100px 0;
+  background: url('../Resources/Pics/ContactoImg2.jpg') center/cover no-repeat;
+}
+
+.contact-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.295);
+}
+
+.contact-overlay2 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,#000000 0%, rgba(0, 0, 0, 0.35) 10%, rgba(0, 0, 0, 0.35) 90%, #000000 100% );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.contact-div{
+  display:flex;
+  margin-top: 150px;
+}
+.contact-div p{
+  color: #ffffffcb;
+}
+
+.contact-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.contact-info h2 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+.highlightContact {
+  color: #c00a25;
+  font-weight: 600;
+}
+
+.highlight {
+  color: var(--accent-red);
+}
+
+.contact-details {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.contact-details h3 {
+  color: var(--text-white);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.contact-socials {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.contact-socials a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-white);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.contact-socials a:hover {
+  border-color: var(--accent-red);
+  background-color: var(--accent-red);
+}
+
+.form-intro {
+  font-size: 0.85rem;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  resize: none;
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid transparent;
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+  backdrop-filter: blur(5px);
+  transition: var(--transition);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #CCCCCC;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--text-white);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-submit {
+  background-color: var(--text-white);
+  color: var(--bg-black);
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  background-color: var(--accent-red);
+  color: var(--text-white);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  background-color: var(--bg-black);
+  padding: 60px 0 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: center;  
+}
+
+.logoFotter img {
+  height: 220px;
+  width: 220px;
+  display: block;
+  object-fit: contain;
+}
+
+.footer-links ul {
+    border-right: 1.5px solid var(--text-white);
+
+  margin-left: 130px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent-red);
+}
+
+/* Línea vertical divisoria entre los links y el contacto */
+.footer-contact {
+  padding-left: 50px;
+}
+
+.footer-contact h4 {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.footer-contact p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.footer-contact p:last-child {
+  margin-bottom: 0;
+}
+
+/* En pantallas pequeñas convierte la línea vertical en horizontal */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-contact {
+    border-left: none;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.3);
+    padding-left: 0;
+    padding-top: 25px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .service-card {
+    height: 180px;
+  }
+
+  .service-card:nth-child(1) {
+    grid-row: auto;
+  }
+
+  .project-card {
+    min-width: 100%;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    position: fixed;
+    top: 60px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background-color: var(--bg-black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition);
+  }
+
+  .navbar.active {
+    left: 0;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* ==========================================================================
+   PÁGINAS INTERNAS DE SERVICIOS (FACHADAS, CONSTRUCCIÓN, REVESTIMIENTOS)
+   ========================================================================== */
+
+/* Hero interno común a los 3 servicios */
+.service-hero {
+  position: relative;
+  height: 75vh;
+  min-height: 480px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.service-hero h1 {
+  font-size: 2.8rem;
+  font-weight: 500;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--text-white);
+}
+
+/* Párrafo introductorio centrado */
+.service-intro {
+  background-color: var(--bg-black);
+  padding: 55px 0 70px;
+  text-align: center;
+}
+
+.service-intro p {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 300;
+}
+
+/* CTA Intermedio: CONOCE NUESTROS PROYECTOS */
+.cta-projects {
+  background-color: var(--bg-black);
+  padding: 90px 0 60px;
+  text-align: center;
+}
+
+.cta-projects-link {
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.cta-projects-link:hover {
+  color: var(--accent-red);
+}
+
+/* --------------------------------------------------------------------------
+   1. ESTILOS ESPECÍFICOS: FACHADAS
+   -------------------------------------------------------------------------- */
+.fachadas-pillars {
+  position: relative;
+  padding: 100px 0;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+}
+
+.fachadas-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    rgba(0, 0, 0, 0.45) 20%,
+    rgba(0, 0, 0, 0.45) 80%,
+    #000000 100%
+  );
+  z-index: 0;
+}
+
+.fachadas-container {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+}
+
+.pillar-item {
+  padding: 45px 0;
+}
+
+.pillar-item h2 {
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 6px;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+.pillar-item p {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 300;
+}
+
+.pillar-divider {
+  border: none;
+  height: 2px;
+  background-color: rgb(255, 255, 255);
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   2. ESTILOS ESPECÍFICOS: CONSTRUCCIÓN (PASOS 1, 2, 3)
+   -------------------------------------------------------------------------- */
+.step-band {
+  position: relative;
+  min-height: 360px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 60px 0;
+}
+
+.step-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 0;
+}
+
+.step-overlay-top {
+  background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.45) 35%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.step-overlay-bottom {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.45) 65%, #000000 100%);
+}
+
+.step-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.step-band-reverse .step-grid {
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.step-circle-col {
+  display: flex;
+  justify-content: center;
+}
+
+.step-circle {
+  width: 210px;
+  height: 210px;
+  border: 2px solid var(--text-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  font-weight: 400;
+  color: var(--text-white);
+  line-height: 1;
+}
+
+.step-text-col {
+  text-align: center;
+}
+
+.step-text-col h2 {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 6px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.step-text-col p {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 300;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. ESTILOS ESPECÍFICOS: REVESTIMIENTOS
+   -------------------------------------------------------------------------- */
+.cladding-row {
+  position: relative;
+  min-height: 360px;
+  background-size: cover;
+  background-position: left center;
+  display: flex;
+  align-items: center;
+  padding: 60px 0;
+}
+
+/* Degradado horizontal para que el lado derecho sea negro puro y legible */
+.cladding-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.78) 45%,
+    #000000 65%
+  );
+  z-index: 0;
+}
+
+.cladding-gradient-top {
+  background:
+    linear-gradient(180deg, #000000 0%, transparent 25%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.78) 45%, #000000 65%);
+}
+
+.cladding-gradient-bottom {
+  background:
+    linear-gradient(0deg, #000000 0%, transparent 25%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.78) 45%, #000000 65%);
+}
+
+.cladding-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.cladding-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.cladding-content h2 {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 5px;
+  line-height: 1.4;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.cladding-content p {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 300;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE PARA PÁGINAS DE SERVICIOS
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .service-hero h1 {
+    font-size: 2rem;
+    letter-spacing: 4px;
+  }
+
+  .step-grid,
+  .step-band-reverse .step-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .step-band-reverse .step-circle-col {
+    order: -1;
+  }
+
+  .step-circle {
+    width: 150px;
+    height: 150px;
+    font-size: 4.5rem;
+  }
+
+  .cladding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cladding-gradient,
+  .cladding-gradient-top,
+  .cladding-gradient-bottom {
+    background: rgba(0, 0, 0, 0.78);
+  }
+
+  .cta-projects-link {
+    font-size: 1.15rem;
+    letter-spacing: 3px;
+  }
+}
+
+/* ==========================================================================
+   PÁGINA DE PROYECTOS (FILTRO LATERAL, HOVER Y MODAL GALERÍA)
+   ========================================================================== */
+.portfolio-section {
+  background-color: var(--bg-black);
+  padding: 80px 0 110px;
+}
+
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+/* Barra lateral de filtros */
+.portfolio-sidebar {
+  position: sticky;
+  top: 110px;
+}
+
+.filter-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  transition: var(--transition);
+  text-align: left;
+}
+
+.filter-btn:hover {
+  color: var(--accent-red);
+}
+
+/* Estado activo con punto rojo a la izquierda */
+.filter-btn.active {
+  color: var(--accent-red);
+  font-weight: 700;
+}
+
+.filter-btn.active::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-red);
+  flex-shrink: 0;
+}
+
+.filter-btn.filter-all {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.filter-btn.filter-all.active,
+.filter-btn.filter-all:hover {
+  color: var(--accent-red);
+}
+
+/* Cuadrícula de tarjetas 2 columnas */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.portfolio-card {
+  background-color: var(--text-white);
+  padding: 22px;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-card.hidden {
+  display: none;
+}
+
+/* Mini hover solicitado */
+.portfolio-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 14px 30px rgba(176, 24, 46, 0.28);
+}
+
+.portfolio-card-img {
+  position: relative;
+  height: 230px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.portfolio-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.portfolio-card:hover .portfolio-card-img img {
+  transform: scale(1.06);
+}
+
+.portfolio-hover-hint {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.portfolio-card:hover .portfolio-hover-hint {
+  opacity: 1;
+}
+
+.portfolio-hover-hint span {
+  background-color: var(--accent-red);
+  color: var(--text-white);
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.portfolio-card-body h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bg-black);
+  margin: 0;
+}
+
+.portfolio-card-body .location {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--bg-black);
+  margin-bottom: 10px;
+}
+
+.portfolio-card-body p {
+  font-size: 0.82rem;
+  color: #555555;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   VENTANA MODAL SUPERPUESTA DEL PROYECTO
+   ========================================================================== */
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.project-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1;
+  background-color: var(--text-white);
+  color: var(--bg-black);
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+.project-modal.open .modal-dialog {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  background-color: var(--accent-red);
+}
+
+.modal-gallery {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  background-color: #111111;
+  overflow: hidden;
+}
+
+.modal-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: var(--text-white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.modal-arrow:hover {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+}
+
+.modal-prev {
+  left: 16px;
+}
+
+.modal-next {
+  right: 16px;
+}
+
+.modal-counter {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--text-white);
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.modal-info {
+  padding: 28px 32px 32px;
+}
+
+.modal-info h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--bg-black);
+}
+
+.modal-info .location {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bg-black);
+  margin-bottom: 14px;
+}
+
+.modal-info p {
+  font-size: 0.92rem;
+  color: #444444;
+  line-height: 1.65;
+}
+
+/* Responsive Proyectos y Modal */
+@media (max-width: 900px) {
+  .portfolio-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .portfolio-sidebar {
+    position: static;
+  }
+
+  .filter-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-gallery {
+    height: 290px;
+  }
+}
+
+ /* ==========================================================================
+   WIDGET FLOTANTE DE WHATSAPP Y SIMULADOR DE CHAT
+   ========================================================================== */
+.wa-widget {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 3000;
+  font-family: var(--font-family), 'Montserrat', sans-serif;
+}
+
+/* Botón Flotante Circular */
+.wa-float-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: #FFFFFF;
+  border: none;
+  font-size: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+  position: relative;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  animation: waPulse 2.5s infinite;
+}
+
+.wa-float-btn:hover {
+  transform: scale(1.08);
+  background-color: #1ebe5d;
+}
+
+.wa-badge-notif {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--accent-red);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000000;
+}
+
+@keyframes waPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* Caja del Simulador de Chat */
+.wa-chat-box {
+  position: absolute;
+  bottom: 76px;
+  right: 0;
+  width: 345px;
+  background-color: #0D0D0D;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px) scale(0.96);
+  transform-origin: bottom right;
+  transition: all 0.3s ease;
+}
+
+.wa-chat-box.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Cabecera del Chat */
+.wa-chat-header {
+  background: linear-gradient(135deg, #141414 0%, #000000 100%);
+  border-bottom: 2px solid var(--accent-red);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wa-agent-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wa-avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-red);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wa-online-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 10px;
+  height: 10px;
+  background-color: #25D366;
+  border-radius: 50%;
+  border: 2px solid #000000;
+}
+
+.wa-agent-info h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.wa-agent-info p {
+  font-size: 0.72rem;
+  color: #25D366;
+  margin: 0;
+}
+
+.wa-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.wa-close-btn:hover {
+  color: #FFFFFF;
+}
+
+/* Cuerpo de Mensajes */
+.wa-chat-body {
+  padding: 16px;
+  height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #080808;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.wa-msg {
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  position: relative;
+  animation: msgFadeIn 0.25s ease;
+}
+
+@keyframes msgFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wa-msg-bot {
+  background-color: #1B1B1B;
+  color: #F2F2F2;
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.wa-msg-user {
+  background-color: var(--accent-red);
+  color: #FFFFFF;
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+.wa-time {
+  display: block;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Botones de Respuesta Rápida */
+.wa-quick-replies {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.wa-chip {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.wa-chip:hover {
+  border-color: var(--accent-red);
+  background-color: rgba(176, 24, 46, 0.2);
+}
+
+/* Pie del Chat (Input + Botón WhatsApp Directo) */
+.wa-chat-footer {
+  background-color: #121212;
+  padding: 10px 12px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wa-input-form {
+  display: flex;
+  gap: 8px;
+}
+
+.wa-input-form input {
+  flex: 1;
+  background-color: #1E1E1E;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 8px 14px;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.wa-input-form input:focus {
+  border-color: var(--accent-red);
+}
+
+.wa-input-form button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--accent-red);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.wa-input-form button:hover {
+  background-color: #8f1224;
+}
+
+/* Botón que redirige a WhatsApp real */
+.wa-direct-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  background-color: #25D366;
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.wa-direct-btn:hover {
+  background-color: #1ebe5d;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+  .wa-widget {
+    bottom: 18px;
+    right: 18px;
+  }
+
+  .wa-chat-box {
+    width: calc(100vw - 36px);
+  }
+}
