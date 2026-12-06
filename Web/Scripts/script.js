@@ -195,90 +195,89 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Simulador de Chat Flotante WhatsApp
-  const waFloatBtn = document.getElementById('wa-float-btn');
-  const waChatBox = document.getElementById('wa-chat-box');
-  const waCloseBtn = document.getElementById('wa-close-btn');
-  const waChatBody = document.getElementById('wa-chat-body');
-  const waQuickReplies = document.getElementById('wa-quick-replies');
-  const waInputForm = document.getElementById('wa-input-form');
-  const waUserInput = document.getElementById('wa-user-input');
-  const waDirectBtn = document.getElementById('wa-direct-btn');
-  const waNotif = document.querySelector('.wa-badge-notif');
 
-  // Número oficial de LPZ Construcciones (formato internacional sin +)
-  const lpzPhone = '573044337040';
+    // 7. Sistema de Animaciones Sobrias al Scroll y Conteo de Métricas (Home)
+  const animateElements = [
+    { selector: '.metric-card', className: 'reveal-up', stagger: true },
+    { selector: '.services .section-title', className: 'reveal-up', stagger: false },
+    { selector: '.service-card', className: 'reveal-up', stagger: true },
+    { selector: '.projects .section-title', className: 'reveal-up', stagger: false },
+    { selector: '.project-card', className: 'reveal-up', stagger: true },
+    { selector: '.slider-controls', className: 'reveal-up', stagger: false },
+    { selector: '.contact-info', className: 'reveal-left', stagger: false },
+    { selector: '.contact-form-container', className: 'reveal-right', stagger: false }
+  ];
 
-  function updateWhatsAppLink(customMessage) {
-    if (!waDirectBtn) return;
-    const encoded = encodeURIComponent(customMessage);
-    waDirectBtn.href = `https://wa.me/${lpzPhone}?text=${encoded}`;
-  }
-
-  function appendChatMessage(text, sender = 'user') {
-    const msgDiv = document.createElement('div');
-    msgDiv.className = `wa-msg ${sender === 'user' ? 'wa-msg-user' : 'wa-msg-bot'}`;
-    msgDiv.innerHTML = `<p>${text}</p>`;
-    waChatBody.appendChild(msgDiv);
-    waChatBody.scrollTop = waChatBody.scrollHeight;
-  }
-
-  function simulateBotReply(userText) {
-    // Actualiza el enlace directo de WhatsApp con lo que escribió o eligió el usuario
-    updateWhatsAppLink(userText);
-
-    setTimeout(() => {
-      appendChatMessage(
-        '¡Excelente! Un ingeniero asesor de <strong>LPZ Construcciones</strong> ya tiene lista tu consulta. Haz clic en el botón verde de abajo para continuar la conversación directamente en WhatsApp 👇',
-        'bot'
-      );
-      if (waDirectBtn) {
-        waDirectBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Continuar en WhatsApp ahora';
-      }
-    }, 450);
-  }
-
-  if (waFloatBtn && waChatBox) {
-    waFloatBtn.addEventListener('click', () => {
-      const isOpen = waChatBox.classList.toggle('open');
-      waChatBox.setAttribute('aria-hidden', !isOpen);
-      if (isOpen && waNotif) {
-        waNotif.style.display = 'none'; // Oculta el globo "1" al abrir
+  // Asigna clases iniciales a los elementos existentes en la vista
+  animateElements.forEach(({ selector, className, stagger }) => {
+    const items = document.querySelectorAll(selector);
+    items.forEach((el, index) => {
+      el.classList.add(className);
+      if (stagger && index < 3) {
+        el.classList.add(`delay-${index + 1}`);
       }
     });
+  });
 
-    if (waCloseBtn) {
-      waCloseBtn.addEventListener('click', () => {
-        waChatBox.classList.remove('open');
-        waChatBox.setAttribute('aria-hidden', 'true');
-      });
+  // Función para animar los números (+10, 100%, 100%)
+  function animateCounter(el) {
+    if (el.dataset.animated === 'true') return;
+    el.dataset.animated = 'true';
+
+    const rawText = el.textContent.trim();
+    const prefix = rawText.startsWith('+') ? '+' : '';
+    const suffix = rawText.endsWith('%') ? '%' : '';
+    const target = parseInt(rawText.replace(/\D/g, ''), 10);
+
+    if (isNaN(target)) return;
+
+    const duration = 1200; // 1.2 segundos
+    const startTime = performance.now();
+
+    function updateNumber(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Desaceleración suave (easeOutQuart)
+      const easeProgress = 1 - Math.pow(1 - progress, 4);
+      const currentVal = Math.round(easeProgress * target);
+
+      el.textContent = `${prefix}${currentVal}${suffix}`;
+
+      if (progress < 1) {
+        requestAnimationFrame(updateNumber);
+      } else {
+        el.textContent = rawText; // Asegura valor final exacto
+      }
     }
 
-    // Manejo de clics en las opciones rápidas
-    if (waQuickReplies) {
-      waQuickReplies.querySelectorAll('.wa-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          const selectedTopic = chip.getAttribute('data-topic');
-          appendChatMessage(chip.textContent.trim(), 'user');
-          waQuickReplies.style.display = 'none';
-          simulateBotReply(selectedTopic);
-        });
-      });
-    }
-
-    // Manejo de mensaje escrito manualmente por el usuario
-    if (waInputForm && waUserInput) {
-      waInputForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = waUserInput.value.trim();
-        if (!text) return;
-
-        appendChatMessage(text, 'user');
-        waUserInput.value = '';
-        if (waQuickReplies) waQuickReplies.style.display = 'none';
-        simulateBotReply(`Hola LPZ Construcciones, ${text}`);
-      });
-    }
+    requestAnimationFrame(updateNumber);
   }
+
+  // Observador de intersección para disparar animaciones al bajar
+  const scrollObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+
+          // Si es una tarjeta de métrica, activa también el conteo numérico
+          if (entry.target.classList.contains('metric-card')) {
+            const numberEl = entry.target.querySelector('.metric-number');
+            if (numberEl) animateCounter(numberEl);
+          }
+
+          observer.unobserve(entry.target); // Solo se anima una vez para mantener sobriedad
+        }
+      });
+    },
+    {
+      threshold: 0.16, // Se activa cuando el 16% del elemento es visible
+      rootMargin: '0px 0px -40px 0px'
+    }
+  );
+
+  document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right').forEach((el) => {
+    scrollObserver.observe(el);
+  });
 
   

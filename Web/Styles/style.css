@@ -1836,3 +1836,334 @@ body {
     width: calc(100vw - 36px);
   }
 }
+
+/* ==========================================================================
+   PÁGINA NOSOTROS
+   ========================================================================== */
+.about-main-section {
+  background-color: var(--bg-black);
+  padding: 90px 0 110px;
+}
+
+.about-grid-top {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-col-text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.about-logo-badge img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.about-lead {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-white);
+  font-weight: 400;
+}
+
+.about-highlight-box {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #E2E2E2;
+  font-weight: 300;
+  border-left: 2.5px solid var(--accent-red);
+  padding-left: 16px;
+}
+
+.about-desc {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* Columna Derecha: Cobertura y Certificados */
+.about-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.coverage-box {
+  background-color: #0C0C0C;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.coverage-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.coverage-content p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 15px;
+  font-weight: 300;
+}
+
+.coverage-cities {
+  font-size: 0.78rem;
+  color: var(--text-white);
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+.coverage-cities span {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.coverage-map-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.colombia-svg {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+
+/* Fila inferior de extras (Experiencia + Certificados) */
+.about-extra-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.experience-badge-card {
+  background-color: #0C0C0C;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.exp-num {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--accent-red);
+  line-height: 1;
+}
+
+.exp-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-white);
+  letter-spacing: 1px;
+  line-height: 1.35;
+}
+
+.certified-card {
+  background-color: #0C0C0C;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.certified-card span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cert-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cert-logo i {
+  color: var(--accent-red);
+}
+
+/* Responsive de la página Nosotros */
+@media (max-width: 900px) {
+  .about-grid-top {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .coverage-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .about-extra-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* ==========================================================================
+   ANIMACIONES SOBRIAS Y ARQUITECTÓNICAS (HOME)
+   ========================================================================== */
+
+/* Curva de movimiento arquitectónica (rápida al inicio, desaceleración muy suave) */
+:root {
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Animaciones inmediatas al abrir el sitio (Hero & Header) */
+.header {
+  animation: slideDownHeader 0.8s var(--ease-architectural) forwards;
+}
+
+.hero {
+  overflow: hidden;
+}
+
+/* Efecto de respiración sutil en el fondo del Hero */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  animation: heroSlowZoom 14s ease-out forwards;
+  z-index: 0;
+}
+
+.hero-overlay {
+  z-index: 1;
+}
+
+.hero-content {
+  z-index: 2;
+}
+
+.hero h1 {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: fadeUpReveal 1s var(--ease-architectural) 0.25s forwards;
+}
+
+.hero .btn-outline {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUpReveal 1s var(--ease-architectural) 0.45s forwards;
+}
+
+@keyframes slideDownHeader {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSlowZoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUpReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Clases de revelación progresiva al hacer Scroll */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.85s var(--ease-architectural), transform 0.85s var(--ease-architectural);
+  will-change: opacity, transform;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-35px);
+  transition: opacity 0.85s var(--ease-architectural), transform 0.85s var(--ease-architectural);
+  will-change: opacity, transform;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(35px);
+  transition: opacity 0.85s var(--ease-architectural), transform 0.85s var(--ease-architectural);
+  will-change: opacity, transform;
+}
+
+/* Estado visible activado por IntersectionObserver */
+.reveal-up.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Retardos escalonados (Stagger) para tarjetas en fila */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.22s; }
+.delay-3 { transition-delay: 0.34s; }
+
+/* 3. Trazado dinámico de los semicírculos SVG en Métricas */
+.arc-svg path {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  transition: stroke-dashoffset 1.3s var(--ease-architectural) 0.15s;
+}
+
+.metric-card.is-visible .arc-svg path {
+  stroke-dashoffset: 0;
+}
+
+/* Accesibilidad: respeta si el usuario tiene desactivadas las animaciones en su SO */
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .hero::before,
+  .hero h1,
+  .hero .btn-outline,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .arc-svg path {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
