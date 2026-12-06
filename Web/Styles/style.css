@@ -153,6 +153,7 @@ body {
 .hero-content {
   position: relative;
   z-index: 1;
+  padding: 0 15px;
 }
 
 .hero h1 {
@@ -207,7 +208,6 @@ body {
   align-items: center;
 }
 
-/* Contenedor del arco (solo encierra número y palabra media) */
 .metric-arc-wrapper {
   position: relative;
   width: 200px;
@@ -236,7 +236,6 @@ body {
   text-align: center;
 }
 
-/* Texto DENTRO del semicírculo */
 .metric-number {
   font-size: 2.2rem;
   font-weight: 600;
@@ -252,7 +251,6 @@ body {
   line-height: 1.1;
 }
 
-/* Texto FUERA / DEBAJO del semicírculo */
 .metric-outside {
   display: block;
   font-size: 2.2rem;
@@ -264,7 +262,6 @@ body {
   letter-spacing: -0.3px;
 }
 
-/* Texto descriptivo */
 .metric-card p {
   font-size: 0.88rem;
   color: var(--text-white);
@@ -277,7 +274,6 @@ body {
   color: var(--accent-red);
   font-weight: 400;
 }
-
 
 /* ==========================================================================
    SERVICES SECTION
@@ -292,7 +288,6 @@ body {
   background-color: var(--bg-black);
 }
 
-/* Capa de la imagen en escala de grises para respetar la paleta B/N + Rojo */
 .services::before {
   content: '';
   position: absolute;
@@ -303,7 +298,6 @@ body {
   z-index: 0;
 }
 
-/* Degradado superior e inferior para fundir la sección con el fondo negro */
 .services-overlay {
   position: absolute;
   inset: 0;
@@ -312,7 +306,6 @@ body {
   pointer-events: none;
 }
 
-/* Aseguramos que el contenedor ocupe todo el ancho disponible dentro del flex */
 .services .container {
   position: relative;
   z-index: 2;
@@ -424,7 +417,7 @@ body {
 }
 
 .badge {
-  position: static; /* Quita el posicionamiento absoluto sobre la foto */
+  position: static;
   color: var(--accent-red);
   font-size: 0.85rem;
   font-weight: 700;
@@ -449,10 +442,8 @@ body {
   display: block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-white);
   margin-bottom: 12px;
   color: var(--bg-black);
-
 }
 
 .project-info p {
@@ -471,7 +462,6 @@ body {
   gap: 8px;
 }
 
-/* Fila superior: VER TODOS centrado y flechas a la derecha */
 .slider-top-row {
   position: relative;
   display: flex;
@@ -483,8 +473,8 @@ body {
 .view-all {
   color: var(--accent-red);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 1.15rem;
+  font-weight: 700;
+  font-size: 0.9rem;
   letter-spacing: 1px;
   text-transform: uppercase;
   transition: var(--transition);
@@ -502,11 +492,11 @@ body {
 }
 
 .nav-btn {
-  background-color: var(--accent-red);
-  border: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.363);
   color: var(--text-white);
-  width: 34px;
-  height: 34px;
+  width: 35px;
+  height: 35px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -515,8 +505,10 @@ body {
   transition: var(--transition);
 }
 
+.nav-btn.active-btn,
 .nav-btn:hover {
-  background-color: #8f1224;
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
 }
 
 .nav-btn:disabled {
@@ -524,11 +516,6 @@ body {
   cursor: not-allowed;
 }
 
-/* ==========================================================================
-   CONTROLES DEL SLIDER DE PROYECTOS
-   ========================================================================== */
-
-/* Fila inferior: Contador 1/5 y barra de progreso horizontal */
 .slider-progress-wrapper {
   display: flex;
   flex-direction: column;
@@ -552,34 +539,9 @@ body {
 
 .progress-fill {
   height: 100%;
-  width: 20%; /* Se actualiza dinámicamente desde JS (1/5 = 20%) */
+  width: 20%;
   background-color: var(--accent-red);
   transition: width 0.4s ease-in-out;
-}
-
-.view-all {
-  color: var(--accent-red);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-}
-
-
-.nav-btn {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.363);
-  color: var(--text-white);
-  width: 35px;
-  height: 35px;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.nav-btn.active-btn,
-.nav-btn:hover {
-  background-color: var(--accent-red);
-  border-color: var(--accent-red);
 }
 
 /* ==========================================================================
@@ -609,7 +571,7 @@ body {
 }
 
 .contact-div{
-  display:flex;
+  display: flex;
   margin-top: 150px;
 }
 .contact-div p{
@@ -737,26 +699,25 @@ body {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr auto 1fr;
   gap: 40px;
   align-items: center;  
 }
 
 .logoFotter img {
-  height: 220px;
-  width: 220px;
+  height: 180px;
+  width: 180px;
   display: block;
   object-fit: contain;
 }
 
 .footer-links ul {
-    border-right: 1.5px solid var(--text-white);
-
-  margin-left: 130px;
+  border-right: 1.5px solid var(--text-white);
+  padding-right: 40px;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 15px;
 }
 
 .footer-links a {
@@ -770,9 +731,8 @@ body {
   color: var(--accent-red);
 }
 
-/* Línea vertical divisoria entre los links y el contacto */
 .footer-contact {
-  padding-left: 50px;
+  padding-left: 20px;
 }
 
 .footer-contact h4 {
@@ -792,90 +752,9 @@ body {
   margin-bottom: 0;
 }
 
-/* En pantallas pequeñas convierte la línea vertical en horizontal */
-@media (max-width: 900px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .footer-contact {
-    border-left: none;
-    border-top: 1.5px solid rgba(255, 255, 255, 0.3);
-    padding-left: 0;
-    padding-top: 25px;
-  }
-}
-
-/* ==========================================================================
-   RESPONSIVE DESIGN
-   ========================================================================== */
-@media (max-width: 900px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-
-  .service-card {
-    height: 180px;
-  }
-
-  .service-card:nth-child(1) {
-    grid-row: auto;
-  }
-
-  .project-card {
-    min-width: 100%;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-}
-
-@media (max-width: 768px) {
-  .navbar {
-    position: fixed;
-    top: 60px;
-    left: -100%;
-    width: 100%;
-    height: calc(100vh - 60px);
-    background-color: var(--bg-black);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: var(--transition);
-  }
-
-  .navbar.active {
-    left: 0;
-  }
-
-  .navbar ul {
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .hero h1 {
-    font-size: 2.2rem;
-  }
-}
-
 /* ==========================================================================
    PÁGINAS INTERNAS DE SERVICIOS (FACHADAS, CONSTRUCCIÓN, REVESTIMIENTOS)
    ========================================================================== */
-
-/* Hero interno común a los 3 servicios */
 .service-hero {
   position: relative;
   height: 75vh;
@@ -886,6 +765,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
+  padding: 0 15px;
 }
 
 .service-hero h1 {
@@ -896,10 +776,9 @@ body {
   color: var(--text-white);
 }
 
-/* Párrafo introductorio centrado */
 .service-intro {
   background-color: var(--bg-black);
-  padding: 55px 0 70px;
+  padding: 55px 20px 70px;
   text-align: center;
 }
 
@@ -912,10 +791,9 @@ body {
   font-weight: 300;
 }
 
-/* CTA Intermedio: CONOCE NUESTROS PROYECTOS */
 .cta-projects {
   background-color: var(--bg-black);
-  padding: 90px 0 60px;
+  padding: 90px 20px 60px;
   text-align: center;
 }
 
@@ -933,12 +811,10 @@ body {
   color: var(--accent-red);
 }
 
-/* --------------------------------------------------------------------------
-   1. ESTILOS ESPECÍFICOS: FACHADAS
-   -------------------------------------------------------------------------- */
+/* FACHADAS */
 .fachadas-pillars {
   position: relative;
-  padding: 100px 0;
+  padding: 100px 20px;
   background-size: cover;
   background-position: center;
   text-align: center;
@@ -991,9 +867,7 @@ body {
   width: 100%;
 }
 
-/* --------------------------------------------------------------------------
-   2. ESTILOS ESPECÍFICOS: CONSTRUCCIÓN (PASOS 1, 2, 3)
-   -------------------------------------------------------------------------- */
+/* CONSTRUCCIÓN */
 .step-band {
   position: relative;
   min-height: 360px;
@@ -1001,7 +875,7 @@ body {
   background-position: center;
   display: flex;
   align-items: center;
-  padding: 60px 0;
+  padding: 60px 20px;
 }
 
 .step-overlay {
@@ -1026,6 +900,7 @@ body {
   grid-template-columns: 0.8fr 1.2fr;
   align-items: center;
   gap: 50px;
+  width: 100%;
 }
 
 .step-band-reverse .step-grid {
@@ -1072,9 +947,7 @@ body {
   margin: 0 auto;
 }
 
-/* --------------------------------------------------------------------------
-   3. ESTILOS ESPECÍFICOS: REVESTIMIENTOS
-   -------------------------------------------------------------------------- */
+/* REVESTIMIENTOS */
 .cladding-row {
   position: relative;
   min-height: 360px;
@@ -1082,10 +955,9 @@ body {
   background-position: left center;
   display: flex;
   align-items: center;
-  padding: 60px 0;
+  padding: 60px 20px;
 }
 
-/* Degradado horizontal para que el lado derecho sea negro puro y legible */
 .cladding-gradient {
   position: absolute;
   inset: 0;
@@ -1116,6 +988,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
+  width: 100%;
 }
 
 .cladding-content {
@@ -1141,49 +1014,8 @@ body {
   margin: 0 auto;
 }
 
-/* --------------------------------------------------------------------------
-   RESPONSIVE PARA PÁGINAS DE SERVICIOS
-   -------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .service-hero h1 {
-    font-size: 2rem;
-    letter-spacing: 4px;
-  }
-
-  .step-grid,
-  .step-band-reverse .step-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .step-band-reverse .step-circle-col {
-    order: -1;
-  }
-
-  .step-circle {
-    width: 150px;
-    height: 150px;
-    font-size: 4.5rem;
-  }
-
-  .cladding-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cladding-gradient,
-  .cladding-gradient-top,
-  .cladding-gradient-bottom {
-    background: rgba(0, 0, 0, 0.78);
-  }
-
-  .cta-projects-link {
-    font-size: 1.15rem;
-    letter-spacing: 3px;
-  }
-}
-
 /* ==========================================================================
-   PÁGINA DE PROYECTOS (FILTRO LATERAL, HOVER Y MODAL GALERÍA)
+   PÁGINA DE PROYECTOS
    ========================================================================== */
 .portfolio-section {
   background-color: var(--bg-black);
@@ -1197,7 +1029,6 @@ body {
   align-items: start;
 }
 
-/* Barra lateral de filtros */
 .portfolio-sidebar {
   position: sticky;
   top: 110px;
@@ -1232,7 +1063,6 @@ body {
   color: var(--accent-red);
 }
 
-/* Estado activo con punto rojo a la izquierda */
 .filter-btn.active {
   color: var(--accent-red);
   font-weight: 700;
@@ -1259,7 +1089,6 @@ body {
   color: var(--accent-red);
 }
 
-/* Cuadrícula de tarjetas 2 columnas */
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1279,7 +1108,6 @@ body {
   display: none;
 }
 
-/* Mini hover solicitado */
 .portfolio-card:hover {
   transform: translateY(-6px) scale(1.015);
   box-shadow: 0 14px 30px rgba(176, 24, 46, 0.28);
@@ -1500,33 +1328,7 @@ body {
   line-height: 1.65;
 }
 
-/* Responsive Proyectos y Modal */
-@media (max-width: 900px) {
-  .portfolio-layout {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .portfolio-sidebar {
-    position: static;
-  }
-
-  .filter-list {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 18px;
-  }
-
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .modal-gallery {
-    height: 290px;
-  }
-}
-
- /* ==========================================================================
+/* ==========================================================================
    WIDGET FLOTANTE DE WHATSAPP Y SIMULADOR DE CHAT
    ========================================================================== */
 .wa-widget {
@@ -1537,7 +1339,6 @@ body {
   font-family: var(--font-family), 'Montserrat', sans-serif;
 }
 
-/* Botón Flotante Circular */
 .wa-float-btn {
   width: 60px;
   height: 60px;
@@ -1584,7 +1385,6 @@ body {
   100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
 }
 
-/* Caja del Simulador de Chat */
 .wa-chat-box {
   position: absolute;
   bottom: 76px;
@@ -1610,7 +1410,6 @@ body {
   transform: translateY(0) scale(1);
 }
 
-/* Cabecera del Chat */
 .wa-chat-header {
   background: linear-gradient(135deg, #141414 0%, #000000 100%);
   border-bottom: 2px solid var(--accent-red);
@@ -1678,10 +1477,10 @@ body {
   color: #FFFFFF;
 }
 
-/* Cuerpo de Mensajes */
 .wa-chat-body {
-  padding: 16px;
-  height: 270px;
+  padding: 18px 16px;
+  height: auto;
+  max-height: 290px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -1713,13 +1512,6 @@ body {
   border-bottom-left-radius: 2px;
 }
 
-.wa-msg-user {
-  background-color: var(--accent-red);
-  color: #FFFFFF;
-  align-self: flex-end;
-  border-bottom-right-radius: 2px;
-}
-
 .wa-time {
   display: block;
   font-size: 0.65rem;
@@ -1728,94 +1520,23 @@ body {
   margin-top: 4px;
 }
 
-/* Botones de Respuesta Rápida */
-.wa-quick-replies {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-top: 4px;
-}
-
-.wa-chip {
-  background-color: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #FFFFFF;
-  padding: 8px 12px;
-  border-radius: 20px;
-  font-family: inherit;
-  font-size: 0.78rem;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.wa-chip:hover {
-  border-color: var(--accent-red);
-  background-color: rgba(176, 24, 46, 0.2);
-}
-
-/* Pie del Chat (Input + Botón WhatsApp Directo) */
 .wa-chat-footer {
   background-color: #121212;
-  padding: 10px 12px 12px;
+  padding: 14px 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
-.wa-input-form {
-  display: flex;
-  gap: 8px;
-}
-
-.wa-input-form input {
-  flex: 1;
-  background-color: #1E1E1E;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 8px 14px;
-  color: #FFFFFF;
-  font-family: inherit;
-  font-size: 0.8rem;
-  outline: none;
-}
-
-.wa-input-form input:focus {
-  border-color: var(--accent-red);
-}
-
-.wa-input-form button {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: var(--accent-red);
-  color: #FFFFFF;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  transition: background-color 0.2s ease;
-}
-
-.wa-input-form button:hover {
-  background-color: #8f1224;
-}
-
-/* Botón que redirige a WhatsApp real */
 .wa-direct-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 10px;
+  padding: 12px 14px;
   background-color: #25D366;
   color: #000000;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   text-decoration: none;
   border-radius: 6px;
   transition: background-color 0.25s ease, transform 0.2s ease;
@@ -1824,17 +1545,6 @@ body {
 .wa-direct-btn:hover {
   background-color: #1ebe5d;
   transform: translateY(-1px);
-}
-
-@media (max-width: 480px) {
-  .wa-widget {
-    bottom: 18px;
-    right: 18px;
-  }
-
-  .wa-chat-box {
-    width: calc(100vw - 36px);
-  }
 }
 
 /* ==========================================================================
@@ -1888,7 +1598,6 @@ body {
   font-weight: 300;
 }
 
-/* Columna Derecha: Cobertura y Certificados */
 .about-col-right {
   display: flex;
   flex-direction: column;
@@ -1945,7 +1654,6 @@ body {
   height: auto;
 }
 
-/* Fila inferior de extras (Experiencia + Certificados) */
 .about-extra-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2009,35 +1717,13 @@ body {
   color: var(--accent-red);
 }
 
-/* Responsive de la página Nosotros */
-@media (max-width: 900px) {
-  .about-grid-top {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-
-  .coverage-box {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .about-extra-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-
 /* ==========================================================================
    ANIMACIONES SOBRIAS Y ARQUITECTÓNICAS (HOME)
    ========================================================================== */
-
-/* Curva de movimiento arquitectónica (rápida al inicio, desaceleración muy suave) */
 :root {
   --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 1. Animaciones inmediatas al abrir el sitio (Hero & Header) */
 .header {
   animation: slideDownHeader 0.8s var(--ease-architectural) forwards;
 }
@@ -2046,7 +1732,6 @@ body {
   overflow: hidden;
 }
 
-/* Efecto de respiración sutil en el fondo del Hero */
 .hero::before {
   content: '';
   position: absolute;
@@ -2077,33 +1762,19 @@ body {
 }
 
 @keyframes slideDownHeader {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes heroSlowZoom {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
 }
 
 @keyframes fadeUpReveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* 2. Clases de revelación progresiva al hacer Scroll */
 .reveal-up {
   opacity: 0;
   transform: translateY(35px);
@@ -2125,7 +1796,6 @@ body {
   will-change: opacity, transform;
 }
 
-/* Estado visible activado por IntersectionObserver */
 .reveal-up.is-visible,
 .reveal-left.is-visible,
 .reveal-right.is-visible {
@@ -2133,12 +1803,10 @@ body {
   transform: translate(0, 0);
 }
 
-/* Retardos escalonados (Stagger) para tarjetas en fila */
 .delay-1 { transition-delay: 0.1s; }
 .delay-2 { transition-delay: 0.22s; }
 .delay-3 { transition-delay: 0.34s; }
 
-/* 3. Trazado dinámico de los semicírculos SVG en Métricas */
 .arc-svg path {
   stroke-dasharray: 290;
   stroke-dashoffset: 290;
@@ -2149,7 +1817,6 @@ body {
   stroke-dashoffset: 0;
 }
 
-/* Accesibilidad: respeta si el usuario tiene desactivadas las animaciones en su SO */
 @media (prefers-reduced-motion: reduce) {
   .header,
   .hero::before,
@@ -2167,3 +1834,193 @@ body {
   }
 }
 
+/* ==========================================================================
+   MEDIA QUERIES / RESPONSIVE DESIGN UNIFICADO
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .footer-contact {
+    grid-column: span 2;
+    border-left: none;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.3);
+    padding-left: 0;
+    padding-top: 25px;
+  }
+  .footer-links ul {
+    border-right: none;
+    margin-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .service-card {
+    height: 200px;
+  }
+
+  .service-card:nth-child(1) {
+    grid-row: auto;
+  }
+
+  .project-card {
+    min-width: 100%;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-contact {
+    grid-column: span 1;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.3);
+    padding-top: 25px;
+    padding-left: 0;
+  }
+
+  .step-grid,
+  .step-band-reverse .step-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .step-band-reverse .step-circle-col {
+    order: -1;
+  }
+
+  .step-circle {
+    width: 150px;
+    height: 150px;
+    font-size: 4.5rem;
+  }
+
+  .cladding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cladding-gradient,
+  .cladding-gradient-top,
+  .cladding-gradient-bottom {
+    background: rgba(0, 0, 0, 0.78);
+  }
+
+  .portfolio-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .portfolio-sidebar {
+    position: static;
+  }
+
+  .filter-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-gallery {
+    height: 290px;
+  }
+
+  .about-grid-top {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .coverage-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .about-extra-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    position: fixed;
+    top: 60px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background-color: var(--bg-black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition);
+  }
+
+  .navbar.active {
+    left: 0;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+  }
+
+  .service-hero h1 {
+    font-size: 2rem;
+    letter-spacing: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wa-widget {
+    bottom: 18px;
+    right: 18px;
+  }
+
+  .wa-chat-box {
+    width: calc(100vw - 36px);
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+  }
+
+  .service-hero h1 {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+  }
+
+  .step-circle {
+    width: 120px;
+    height: 120px;
+    font-size: 3.5rem;
+  }
+}
